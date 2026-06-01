@@ -11,13 +11,15 @@
 
 <body>
     <div class="container">
+        <h1 class="p-4 text-center text-black fw-bold">Sistema de Votación de Películas</h1>
         <div class="card">
-            <div>
-                <input type="text" class="w-25 nuevaPeli" placeholder="Agrega el nombre de la pelicula">
-                <button class="agregar">Agregar Pelicula</button>
-                <span class="ms-5">La pelicula mas votada es: <span class="masVotada"></span></span>
+            <div class="d-flex p-3 align-items-center encabezado ">
+                <input type="text" class="form-control w-25 nuevaPeli" placeholder="Agrega el nombre de la pelicula">
+                <button class="btn btn-success agregar">Agregar Pelicula</button>
+                <span class="ms-5">La pelicula mas votada es: <span class="masVotada text-warning fw-bold"> No hay
+                        películas registradas.</span></span>
             </div>
-            <div class="peliculas">
+            <div class="peliculas d-flex flex-wrap justify-content-center">
             </div>
         </div>
     </div>

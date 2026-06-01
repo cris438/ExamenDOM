@@ -5,18 +5,17 @@ let input = document.querySelector('.nuevaPeli')
 let votar = document.querySelector('.votar')
 let contador2 = 1
 let arregloDePeliculas = []
+let arreglo = []
 
 let contador3 = 0
 
-
-
-
-
 agregarPelicula.addEventListener('click', (event) => {
-    if (input.value == '') {
+    if (input.value.trim() == '') {
         alert('Tiene que escribir una pelicula')
+        input.value=''
     } else {
         let divnuevo = document.createElement('div')
+        divnuevo.classList.add('bg-light')
         divnuevo.setAttribute('id', `${contador2}`)
         let titulo = document.createElement('h6')
         titulo.textContent = input.value
@@ -28,11 +27,11 @@ agregarPelicula.addEventListener('click', (event) => {
         span.textContent = 0
         votos.append(span)
         let botonVotar = document.createElement('button')
-        botonVotar.setAttribute('class', 'votar')
+        botonVotar.setAttribute('class', 'votar btn btn-primary me-1')
         botonVotar.setAttribute('id', `${contador2}`)
         botonVotar.textContent = 'Votar'
         let botonEliminar = document.createElement('button')
-        botonEliminar.setAttribute('class', 'eliminar')
+        botonEliminar.setAttribute('class', 'eliminar btn btn-danger')
         botonEliminar.setAttribute('id', `${contador2}`)
         botonEliminar.textContent = 'Eliminar'
         divnuevo.append(titulo)
@@ -41,12 +40,12 @@ agregarPelicula.addEventListener('click', (event) => {
         divnuevo.append(botonEliminar)
         peliculas.append(divnuevo)
         arregloDePeliculas.push({ id: contador2, nombre: input.value, votos: parseInt(span.textContent) })
+        arreglo.push('pelicula')
+        peliculaMasVotada()
         contador2++
         input.value = ''
-        console.log(arregloDePeliculas)
     }
 })
-
 
 peliculas.addEventListener('click', (event) => {
     if (event.target.classList.contains('votar')) {
@@ -62,6 +61,7 @@ peliculas.addEventListener('click', (event) => {
         eliminarPeli.forEach(peli => {
             if (peli.id == event.target.id) {
                 peli.remove()
+                arreglo.pop()
                 arregloDePeliculas[event.target.id - 1].votos = 0
             }
         })
@@ -69,22 +69,27 @@ peliculas.addEventListener('click', (event) => {
     }
 })
 let peliculaMasVotada = () => {
+    let ganador = document.querySelector('.masVotada')
     let mayor = 0
     let nombre = ''
     let bandera = false
-    arregloDePeliculas.forEach(item => {
-        if (item.votos > mayor) {
-            mayor = item.votos
-            nombre = item.nombre
-            bandera=false
-        } else if (item.votos == mayor) {
-            bandera = true
-        }
-    })
-    let ganador = document.querySelector('.masVotada')
-    if (bandera) {
-        ganador.textContent = 'ninguno'
+    if (arreglo.length == 0) {
+        ganador.textContent = 'No hay peliculas registradas'
     } else {
-        ganador.textContent = ` ${nombre} con ${mayor} votos`
+
+        arregloDePeliculas.forEach(item => {
+            if (item.votos > mayor) {
+                mayor = item.votos
+                nombre = item.nombre
+                bandera = false
+            } else if (item.votos == mayor) {
+                bandera = true
+            }
+        })
+        if (bandera) {
+            ganador.textContent = 'ninguno'
+        } else {
+            ganador.textContent = ` ${nombre} con ${mayor} votos`
+        }
     }
 }
