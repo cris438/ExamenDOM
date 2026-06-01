@@ -50,5 +50,12 @@ peliculas.addEventListener('click', (event)=>{
                 item.textContent+=1
             }
         })
+    }else if(event.target.classList.contains('eliminar')){
+        let eliminarPeli=document.querySelectorAll('div')
+        eliminarPeli.forEach(peli=>{
+            if(peli.id==event.target.id){
+                peli.remove()
+            }
+        })
     }
 })
