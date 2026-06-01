@@ -42,20 +42,13 @@ agregarPelicula.addEventListener('click', (event) => {
 
 
 
-// peliculas.addEventListener('click', (event)=>{
-//     if(event.target.classList.contains('votar')){
-//         let contador=document.querySelectorAll('.contador')
-//         contador.forEach(item=>{
-//             if(item.id==event.target.id){
-//                 item.textContent+=1
-//             }
-//         })
-//     }else if(event.target.classList.contains('eliminar')){
-//         let eliminarPeli=document.querySelectorAll('div')
-//         eliminarPeli.forEach(peli=>{
-//             if(peli.id==event.target.id){
-//                 peli.remove()
-//             }
-//         })
-//     }
-// })
+peliculas.addEventListener('click', (event)=>{
+    if(event.target.classList.contains('votar')){
+        let contador=document.querySelectorAll('.contador')
+        contador.forEach(item=>{
+            if(item.id==event.target.id){
+                item.textContent+=1
+            }
+        })
+    }
+})
